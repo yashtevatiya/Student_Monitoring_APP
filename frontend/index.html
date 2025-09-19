@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>RRK School Moradabad - Student Monitoring App</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://maps.googleapis.com/maps/api/js?key=YOUR_GOOGLE_API_KEY"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/quagga/0.12.1/quagga.min.js"></script>
+</head>
+<body>
+  <header>
+    <h1>RRK School Moradabad</h1>
+    <nav>
+      <button onclick="showSection('bus')">Bus Tracking</button>
+      <button onclick="showSection('attendance')">Attendance</button>
+      <button onclick="showSection('library')">Library</button>
+      <button onclick="showSection('dashboard')">Dashboard</button>
+    </nav>
+  </header>
+  <main>
+    <section id="bus" class="section">
+      <h2>Live Bus Tracking</h2>
+      <div id="map" style="height:400px;width:100%"></div>
+      <div id="busNotification"></div>
+      <button onclick="sendSOS()">Send SOS</button>
+    </section>
+    <section id="attendance" class="section" style="display:none;">
+      <h2>RFID Attendance</h2>
+      <div id="attendanceList"></div>
+    </section>
+    <section id="library" class="section" style="display:none;">
+      <h2>Library Management</h2>
+      <video id="barcodeScanner" width="300" height="200"></video>
+      <div id="bookInfo"></div>
+    </section>
+    <section id="dashboard" class="section" style="display:none;">
+      <h2>Performance & Attendance Analytics</h2>
+      <canvas id="analyticsChart"></canvas>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
